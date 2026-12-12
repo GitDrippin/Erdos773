@@ -14,11 +14,13 @@ A **Sidon set** is a set in which each sum of two elements determines a unique u
 
 ## Result
 
-Let $F(N)$ be the maximum size of a Sidon subset of $\{1^2,2^2,\ldots,N^2\}$. For all sufficiently large natural numbers $N$,
+Let $F(N)$ be the maximum size of a Sidon subset of $\lbrace 1^2,2^2,\ldots,N^2\rbrace$. For all sufficiently large natural numbers $N$,
 
 $$
-F(N)<N^{1-10^{-120}}.
+F(N) \lt N^{1-10^{-120}}.
 $$
+
+Plain-text notation: `F(N) < N^(1 - 10^(-120))`.
 
 The exponent saving is tiny but fixed: it does not shrink as $N$ grows. This is the mathematical significance of the result. The proof also establishes the stronger assertion that any subset of the positive roots of size at least the displayed threshold contains four distinct roots whose squares have equal pairwise sums. This covers the convention that only sums of unequal terms count.
 
@@ -33,7 +35,7 @@ The [Comparator configuration](comparator.json) names four declarations in `Inde
 | `unconditional : Target` | The strict eventual bound on the maximum displayed above. |
 | `explicit_bound : Explicit773` | A single threshold works for all $N$ at or above it and every eligible finite set of squares. |
 | `no_almost_full : ¬ AlmostFull` | It is false that for each real $\epsilon>0$, eventually $F(N)\ge N^{1-\epsilon}$. Take $\epsilon=10^{-120}$. |
-| `four_distinct_roots : RootClaim` | Eventually every $A\subseteq\{1,\ldots,N\}$ of size **at least** $N^{1-10^{-120}}$ contains pairwise distinct $x,y,u,v$ with $x^2+y^2=u^2+v^2$. |
+| `four_distinct_roots : RootClaim` | Eventually every $A\subseteq\lbrace 1,\ldots,N\rbrace$ of size **at least** $N^{1-10^{-120}}$ contains pairwise distinct $x,y,u,v$ with $x^2+y^2=u^2+v^2$. |
 
 The [original theorem and its two consequences](Unconditional773/Main.lean) are re-exported by `Solution`. The fourth theorem names the intermediate root result. The [base definitions](Erdos773/IndependentPowerAudit.lean) use the supremum of cardinalities over a finite filtered powerset. [Statement.lean](Unconditional773/Statement.lean) proves that the maximum is attained and that the bound on the maximum is equivalent to the quantified bound. [Checks.lean](Checks.lean) verifies an alternative formulation using sorted pairs and checks that $1+49=25+25$ breaks uniqueness.
 
