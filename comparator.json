@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IndependentPowerAudit.unconditional",
+    "IndependentPowerAudit.explicit_bound",
+    "IndependentPowerAudit.no_almost_full",
+    "IndependentPowerAudit.four_distinct_roots"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
