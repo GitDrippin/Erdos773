@@ -1,69 +1,84 @@
 # A fixed power saving for Sidon subsets of the squares
 
-A human-directed, substantially AI-assisted mathematical research project addressing [Erdős Problem #773](https://www.erdosproblems.com/773).
+**Tyler Holland · Independent mathematical research with AI assistance**
 
-**The question:** Can we select a very large subset of the first $N$ positive squares without ever getting the same sum from two different unordered pairs? In particular, can the size of such a subset grow like $N$ raised to an exponent approaching 1?
+[Manuscript](Manuscript.md) · [Formal statement](Challenge.lean) · [Lean proof](Solution.lean) · [Verification](VERIFICATION.md) · [Research history](ResearchHistory.md) · [Literature](Literature.md)
 
-**The result:** This project presents a Lean-formalized negative answer to the almost-full growth question studied by Alon and Erdős in 1985. The bound has a fixed positive saving in the exponent, ruling out growth of the form $N^{1-o(1)}$. The separate minimization question in Problem #773 remains open in this work.
+This repository contains a Lean 4 proof of a negative answer to the almost-full-growth question in [Erdős Problem #773](https://www.erdosproblems.com/773), together with the mathematical manuscript and a record of the investigation. I initiated and directed the project, using finite examples and computational experiments to formulate conjectures and select research directions. AI tools developed the detailed proof and its formalization, as described below.
 
-**Verification status:** The project records successful local Lean 4, Comparator, con-ron and NanoDa checks. All four compared Solution theorems are reported to have no unresolved proof placeholders and to use only the three standard Lean axioms: `propext`, `Classical.choice` and `Quot.sound`. Official registry verification and independent human peer review have not yet been completed.
+## Main result
 
-**Tyler Holland** · [Manuscript](Manuscript.md) · [Verification guide](VERIFICATION.md) · [Formal statement](Challenge.lean) · [Research history](ResearchHistory.md) · [Research contributions](#research-contributions-and-attribution)
+A Sidon set is a set in which each sum of two elements determines a unique unordered pair of summands, allowing equal summands. For instance, the squares $1,25,49$ cannot all belong to a Sidon set, since $1+49=25+25$.
 
-A Sidon set is a set in which each sum of two elements determines a unique unordered pair of summands, including pairs with equal elements. For example, the squares $1,25,49$ cannot all belong to a Sidon set because $1+49=25+25$.
+Let $F(N)$ be the largest cardinality of a Sidon subset of $\{1^2,2^2,\ldots,N^2\}$. The almost-full-growth question asks whether, for every $\epsilon>0$, the inequality $F(N)\geq N^{1-\epsilon}$ holds for all sufficiently large $N$.
 
-## Result
-
-Let $F(N)$ be the maximum size of a Sidon subset of $\{1^2,2^2,\ldots,N^2\}$. For all sufficiently large natural numbers $N$, the formalized result asserts
+**Theorem.** For all sufficiently large natural numbers $N$,
 
 $$F(N)<N^{1-10^{-120}}.$$
 
 Plain-text notation: `F(N) < N^(1 - 10^(-120))`.
 
-The exponent saving is tiny but fixed: it does not shrink as $N$ grows. This is the mathematical significance of the result. The proof also establishes the stronger assertion that any subset of the positive roots of size at least the displayed threshold contains four distinct roots whose squares have equal pairwise sums. This covers the convention that only sums of unequal terms count.
+The exponent saving is small but fixed, so the bound rules out the almost-full-growth assertion. In fact, the proof establishes a stronger collision statement: for all sufficiently large $N$, every $A\subseteq\{1,\ldots,N\}$ with $|A|\geq N^{1-10^{-120}}$ contains four pairwise distinct elements $x,y,u,v$ satisfying
 
-See the [independent statement](Challenge.lean), [proved interface](Solution.lean), [manuscript](Manuscript.md) and [verification guide](VERIFICATION.md).
+$$x^2+y^2=u^2+v^2.$$
 
-## Research contributions and attribution
+This also covers the convention in which only sums of distinct elements are considered. The separate minimization question in Erdős #773, the optimal growth exponent and a practical numerical threshold remain outside the scope of this result.
 
-Tyler Holland initiated and directed this project. His work focused on formulating and selecting research conjectures, investigating finite examples, deciding which mathematical directions to pursue, and establishing the requirements that a successful proof would have to satisfy. The project evolved through several unsuccessful approaches before reaching the final formalization.
+## Research process and contributions
 
-### Human contributions — Tyler Holland
+I began by constructing square-Sidon sets by hand and writing computational programs to investigate their growth. One question that emerged from these experiments was whether the extremal function could satisfy a uniform contraction under doubling. In my earlier notes, I wrote $S(N)$ for the same function denoted by $F(N)$ here. A specific conjecture I formulated was
 
-- Selected Erdős Problem #773 and established the objective of obtaining a fixed positive saving in the exponent of the square-Sidon extremal function.
-- Formulated and pursued conjectural targets, including the doubling bound $S(2N)\leq 1.98S(N)$, the more general fixed-contraction problem, and a fourfold-growth alternative. The [research history](ResearchHistory.md) records these targets and their status.
-- Investigated finite square-Sidon examples and used earlier computational experiments to guide the selection and refinement of conjectures.
-- Directed investigations into gap-product collisions, modular and structural approaches, rotations, supersaturation and padding constructions, supplying earlier research materials and proposed reductions to subsequent AI-assisted investigations.
-- Evaluated progress, redirected investigations when approaches encountered counterexamples or unresolved mathematical obligations, and maintained the distinction between finite computational evidence, conditional results and unconditional proofs.
-- Set the formal-verification requirements, including the demand for a complete Lean proof rather than an argument relying on unresolved placeholders or unproved assumptions.
-- Assembled the public research repository and took responsibility for maintaining the research record and its attribution. Tyler reports a preliminary review of the final proof in which he did not identify a problem; this was not an independent, line-by-line verification of the mathematical arguments.
+$$S(2N)\leq 1.98S(N)$$
 
-### AI contributions — OpenAI Codex and AI research agents
+for all sufficiently large $N$. Iterating such a bound would give $S(N)=O(N^{\log_2(1.98)})$, with $\log_2(1.98)\approx0.9855$. This would have been enough to obtain a fixed power saving. I also explored weaker contraction targets, including $S(4N)\leq(4-\varepsilon)S(N)$ for some fixed $\varepsilon>0$.
 
-- Investigated mathematical approaches, proposed additional intermediate conjectures and developed the substantive mathematical arguments, including the missing steps needed for the unconditional result.
-- Developed the formal Lean 4 implementation and its supporting lemmas, carried out computational experiments, and performed formal verification and internal adversarial mathematical reviews.
-- Compared the result with existing mathematical literature and prepared the consolidated manuscript, verification documentation and registry submission package.
+When these approaches did not yield a uniform asymptotic bound, I shifted the investigation toward forcing collisions among differences of squares. I searched the literature and online mathematical resources for useful techniques, proposed and pursued the gap-product direction, and directed further investigations involving modular restrictions, rotations, collision-counting estimates and padding constructions. I used intermediate results and counterexamples to decide which directions to continue or abandon. I reviewed arguments, identified errors in some earlier attempts and proposed refinements. The original doubling and fourfold conjectures were not established by this work.
 
-The project was human-directed and substantially AI-assisted. Tyler's contribution includes conjecture formulation and research decisions, not merely selection of a problem. The final proof development and formalization were predominantly AI-led. The record does not establish individual attribution for every earlier mathematical idea, and it does not claim that every conjecture investigated originated independently with Tyler or that he personally developed or verified every step of the final proof.
+The project eventually moved toward a direct power-saving argument using Gaussian-integer rotations. Throughout the investigation, I required an unconditional proof and distinguished computational evidence and conditional Lean reductions from a complete theorem. I have been studying the final mathematical arguments and assembled this repository so that others can examine the result and its provenance.
 
-The original research objectives, unsuccessful directions and verification requirements are documented in [ResearchHistory.md](ResearchHistory.md). The source relationships, automation details and review status are recorded in [formalization.yaml](formalization.yaml). Independent human peer review remains outstanding.
+### AI assistance
 
-## Exactly what is checked
+OpenAI Codex and other AI research agents developed most of the detailed mathematical proofs, calculations and supporting lemmas, including the arguments completing the unconditional theorem. They also proposed intermediate conjectures, assisted with computational and literature investigations, and produced the Lean 4 implementation. I did not write the Lean proof code myself.
 
-The Comparator configuration names four declarations in `IndependentPowerAudit`. They have no hypotheses or parameters.
+The agents carried out computational checks, formal verification and internal mathematical reviews, and prepared the manuscript and supporting documentation for the repository. The record does not establish the individual origin of every intermediate mathematical idea. My study of the final arguments is not an independent, line-by-line verification of the proof.
 
-| Declaration | Mathematical content |
+The [research history](ResearchHistory.md) documents the conjectures, unsuccessful approaches and changes in direction in greater detail. The [formalization metadata](formalization.yaml) records the source relationships, automation methods and review status. Independent human peer review remains outstanding.
+
+## Proof overview
+
+The proof counts equal sums of squares by multiplying a Gaussian integer by a primitive Gaussian direction and by its conjugate. Both products have the same norm. The difficulty is showing that a sufficiently large arbitrary set of positive roots contains all four coordinates of a nondegenerate configuration.
+
+A first-moment estimate from a prime subfamily, a quantitative inverse estimate for correlation with quadratic waves, and a common positive model for products of such waves are combined to establish the required collision. The [manuscript](Manuscript.md) gives the mathematical argument, and the Lean source is organized as follows:
+
+| Manuscript | Lean modules |
 | --- | --- |
-| `unconditional : Target` | The strict eventual bound on the maximum displayed above. |
-| `explicit_bound : Explicit773` | A single threshold works for all $N$ at or above it and every eligible finite set of squares. |
-| `no_almost_full : ¬ AlmostFull` | It is false that for each real $\epsilon>0$, eventually $F(N)\geq N^{1-\epsilon}$. Take $\epsilon=10^{-120}$. |
-| `four_distinct_roots : RootClaim` | Eventually every $A\subseteq\{1,\ldots,N\}$ of size at least $N^{1-10^{-120}}$ contains pairwise distinct $x,y,u,v$ with $x^2+y^2=u^2+v^2$. |
+| Sections 1–3 and Q1: reduction and signed completion | `IndependentPowerAudit` |
+| Q2–Q3: Fourier grids and bounded cube | `Packet`, `Cube` |
+| Q4–Q8: simultaneous replacement, graphs, incidence and global recovery | `Signals`, `Coupling`, `Graph`, `Lattice`, `Recovery`, `Inverse` |
+| Appendix B: common positive model | `Model`, `Angular`, `ModelProof` |
 
-The original theorem and its two consequences are re-exported by `Solution`. The fourth theorem names the intermediate root result. The base definitions use the supremum of cardinalities over a finite filtered powerset. `Statement.lean` proves that the maximum is attained and that the bound on the maximum is equivalent to the quantified bound. `Checks.lean` verifies an alternative formulation using sorted pairs and checks that $1+49=25+25$ breaks uniqueness.
+The main theorem in [Unconditional773/Main.lean](Unconditional773/Main.lean) is obtained from the reduction `power_from_cube` by supplying `Cube.cube_goal`, `Recovery.recovery_goal` and `model_verified`.
 
-## Reproduce the verification
+## Formal statements and verification
 
-From a fresh copy of this repository, with Git and Elan installed, run the following commands in the project root. Dependency setup requires network access on a new machine; the proof itself does not require an AI service.
+[Challenge.lean](Challenge.lean) states the mathematical targets independently of the proof. [Solution.lean](Solution.lean) exposes the proved declarations, all in the namespace `IndependentPowerAudit`. The [Comparator configuration](comparator.json) selects four closed theorem statements:
+
+| Declaration | Statement |
+| --- | --- |
+| `unconditional : Target` | The strict eventual upper bound on $F(N)$. |
+| `explicit_bound : Explicit773` | A uniform threshold for the corresponding bound on every admissible finite set. |
+| `no_almost_full : ¬ AlmostFull` | The negation of the almost-full-growth assertion. |
+| `four_distinct_roots : RootClaim` | The stronger four-distinct-root collision theorem. |
+
+The definitions use the finite maximum of cardinalities over admissible subsets. `Statement.lean` proves that this maximum is attained and that the maximum bound is equivalent to the uniform finite-set bound. `Checks.lean` independently checks an alternative sorted-pair formulation and elementary examples.
+
+The four intentional `sorry` declarations in `Challenge.lean` specify the targets for comparison; they are not imported by the Solution proofs. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The [verification guide](VERIFICATION.md) documents the local Lean, Comparator, con-ron and NanoDa checks, the pinned dependencies and instructions for independent replay.
+
+The previously submitted [commit `37b898e`](https://github.com/GitDrippin/Erdos773/commit/37b898e0a3dbe7a980238dcd5eaa862a5f6989eb) passed [Palomar mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49031862946) for all four selected declarations. That verification is specific to the submitted commit; later revisions must be checked separately. Formal verification is not a substitute for independent human review of the mathematics and its relationship to the literature.
+
+### Reproduce the build
+
+From a fresh copy of the repository, with Git, Elan and GNU coreutils installed, run the following commands from the project root. Fetching dependencies requires network access; checking the proof does not require an AI service.
 
 ```sh
 sha256sum --check SHA256SUMS
@@ -73,43 +88,18 @@ lake build Challenge Solution
 lake env lean Checks.lean
 ```
 
-On a supported Linux environment with bubblewrap and permission to create unprivileged namespaces, run Comparator:
+On a supported Linux environment with bubblewrap and permission to create unprivileged namespaces, run:
 
 ```sh
 lake comparator --config comparator.json
 ```
 
-The [verification guide](VERIFICATION.md) documents pinned dependencies, independent kernel replay, the reported local results and their limitations. These are reproducible verification instructions, not a claim that the current GitHub snapshot has already passed an official registry build.
+## Relation to earlier work
 
-## Relation to the question
+The [literature comparison](Literature.md) discusses the question studied by Alon and Erdős in 1985, the upper bounds of Croot, Mao, Pohoata, Sheffer and Yip with an exponent saving tending to zero, and the lower bound of order $N^{2/3}$ attributed to Lefmann and Thiele in the work of Bosio, Riblet and Tarr. The improvement asserted here is asymptotic: the saving in the exponent is a fixed positive constant. No claim of priority is made.
 
-The public Lean conjecture uses exactly the positive roots $1$ through $N$. Its Sidon predicate also allows equal summands, and its maximum uses the same finite optimization. Here membership is written directly in a finset. The comparison with that external statement is by inspection. Its file and proof placeholder are absent from the import graph.
-
-The distinction between a fixed exponent saving and a saving tending to zero matters in additive combinatorics. Croot, Mao, Pohoata, Sheffer and Yip obtained the latter for this family. Bosio, Riblet and Tarr recover the lower bound of order $N^{2/3}$ attributed to Lefmann and Thiele. The [literature comparison](Literature.md) explains the asymptotic improvement and the search limits. The optimal exponent, a usable threshold and the minimization question for arbitrary sets of roots remain outside this result.
-
-No claim of priority is made; the literature review explains the search limitations.
-
-## Following the proof
-
-The proof counts equal sums by multiplying a Gaussian integer by a primitive direction and by its conjugate. A first moment from a prime subfamily survives two approximations. The key inputs control correlation with a global quadratic wave and compare products of waves in one common positive model.
-
-| Manuscript | Lean sources |
-| --- | --- |
-| Sections 1–3 and Q1, reduction and signed completion | `IndependentPowerAudit` |
-| Q2–Q3, Fourier grids and the bounded cube | `Packet`, `Cube` |
-| Q4–Q8, simultaneous replacement, graphs, incidence and global recovery | `Signals`, `Coupling`, `Graph`, `Lattice`, `Recovery`, `Inverse` |
-| B, the common positive model | `Model`, `Angular`, `ModelProof` |
-
-The reduction `power_from_cube` takes three proofs. `Cube.cube_goal`, `Recovery.recovery_goal` and `model_verified` provide them. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The four deliberate `sorry` declarations belong exclusively to the Challenge.
-
-## Precision notes
-
-- $N$ counts positive roots, so the ambient set is the first $N$ positive squares, not all squares of size at most $N$.
-- Both sides of the main inequality are compared in the reals.
-- The finite maximum includes the empty set, which always qualifies, including when $N=0$.
-- The threshold for sufficiently large $N$ is uniform over admissible sets; no practical numerical threshold is claimed.
-- The four intentional `sorry` declarations in `Challenge.lean` specify the target statements. They are not used by the proved Solution declarations.
+The comparison with the external Lean conjecture is by inspection. Both formulations count the first $N$ positive squares and permit equal summands. The external conjecture and its proof placeholder are absent from the import graph.
 
 ## License
 
-The Lean proofs, manuscript and accompanying files are licensed under the [Apache License, Version 2.0](LICENSE) (Apache-2.0).
+The Lean sources, manuscript and accompanying documentation are licensed under the [Apache License, Version 2.0](LICENSE).
