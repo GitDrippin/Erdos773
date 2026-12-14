@@ -1,162 +1,125 @@
 # Research history — Erdős Problem #773
 
-**Project lead and human contributor:** Tyler Holland  
-**AI-assisted proof development:** OpenAI Codex and AI research agents  
-**Retrospective compiled:** December 12, 2026
+**Tyler Holland · Independent mathematical research with AI assistance**
 
-This document records the evolution of the square-Sidon investigation, including conjectural targets, discarded approaches and the transition from conditional reductions to the current Lean-formalized result. It is a retrospective assembled from earlier research conversations and reports, rather than a contemporaneous laboratory notebook. Dates refer to documented research checkpoints and are not necessarily dates of first discovery.
+[README](README.md) · [Manuscript](Manuscript.md) · [Formal statement](Challenge.lean) · [Verification](VERIFICATION.md)
 
-The research was human-directed and substantially AI-assisted. Tyler reports formulating and refining research conjectures and directing the investigation. Where the record establishes only that Tyler selected, supplied or requested a target, rather than independently originated its precise statement, the description below preserves that distinction. AI-assisted derivations, intermediate results and formal proofs are not represented as independently human-authored mathematics.
+This is a retrospective account of the main research directions I pursued, the conjectures that motivated them, and the obstacles that led to changes in approach. It supplements the project README rather than serving as a contemporaneous research notebook.
 
-## 1. Research objective and notation
+## Research objective
 
-Let $S(N)$ be the largest cardinality of a set $A\subseteq\{1,\ldots,N\}$ such that the sums $a^2+b^2$, taken over $a,b\in A$ with $a\leq b$, are all distinct. This is the same extremal function denoted by $F(N)$ in the current manuscript.
+Let $S(N)$ be the largest cardinality of a set $A\subseteq\{1,\ldots,N\}$ for which all sums $a^2+b^2$, with $a,b\in A$ and $a\leq b$, are distinct. The manuscript denotes the same extremal function by $F(N)$.
 
-The original research objective was to find a fixed power saving:
+My objective was to establish a bound of the form
 
 $$S(N)\leq C N^{1-\eta}$$
 
-for some constants $C>0$ and $\eta>0$. Such a bound would rule out almost-full growth $N^{1-o(1)}$.
+for some constants $C,\eta>0$. A fixed saving in the exponent would rule out almost-full growth $N^{1-o(1)}$. I wanted an unconditional asymptotic result, rather than a stronger bound over a finite range.
 
-Tyler selected this objective and repeatedly redirected the project toward an unconditional asymptotic result rather than treating stronger finite computations or a conditional bound as a resolution.
+## Research directions
 
-## 2. Chronological research log
+### 1. Finite examples and computational exploration
 
-### Direction 1 — Finite computation and structural extension (by November 23–26)
+I constructed square-Sidon sets by hand and wrote computational programs to investigate their extremal behavior. The earlier notes include the reported values $S(59)=29$, $S(108)=44$, $S(118)=47$ and $S(125)=49$, along with bounds for larger instances. These observations motivated conjectures about the growth of $S(N)$.
 
-**Question.** Can finite examples and structural properties of maximal square-Sidon sets expose a general mechanism preventing almost-linear growth?
+**Outcome:** The finite investigations and structural arguments suggested possible directions but did not yield an asymptotic power saving. The historical numerical values are not independently certified by this document.
 
-**Human role.** Tyler supplied and investigated finite instances, reported computed bounds, and used these observations to motivate an asymptotic conjecture. The project record includes the reported values $S(59)=29$, $S(108)=44$, $S(118)=47$ and $S(125)=49$, along with lower and upper bounds at larger scales. These historical numerical results are not independently reproduced or certified by this document.
+### 2. The doubling conjecture
 
-**Outcome.** AI-assisted structural arguments and finite investigations produced partial progress. No general power-saving upper bound followed. Finite evidence alone was insufficient to control every sufficiently large $N$.
-
-### Direction 2 — The 1.98 doubling conjecture (November 26–28)
-
-**Conjectural target.**
+I formulated the conjecture
 
 $$S(2N)\leq 1.98S(N)$$
 
-for all sufficiently large $N$, or a suitable cumulative contraction across successive doubling scales.
+for all sufficiently large $N$, and subsequently broadened the target to any fixed contraction factor strictly below $2$. Iterating the original conjectured inequality would give
 
-**Human role.** Tyler formulated and prioritized the specific $1.98$ target, then broadened the goal to any constant strictly below $2$. He continued to request an argument valid at arbitrarily large scales rather than additional finite examples.
+$$S(N)=O(N^{\log_2(1.98)}),\qquad \log_2(1.98)\approx0.9855.$$
 
-**Why this was promising.** A uniform eventual doubling inequality with factor $1.98$ would imply $S(N)=O(N^{\log_2(1.98)})$, where $\log_2(1.98)\approx0.9855$.
+This provided a concrete route from a local growth inequality to the desired asymptotic bound.
 
-**Outcome.** The November 26 doubling note reported bounds across a very large but finite range of scales and weaker savings at infinitely many scales. It explicitly left the extension to all arbitrarily large scales unresolved. The direct fixed-contraction conjecture was not proved by that approach.
+**Outcome:** The investigation reported finite-range and infinitely-often savings, but did not establish uniform contraction at arbitrarily large scales.
 
-### Direction 3 — Fourfold growth and alternative contraction targets (by November 28)
+### 3. Fourfold growth
 
-**Conjectural target.**
+I proposed a weaker alternative to contraction at every doubling step:
 
-$$S(4N)\leq(4-\varepsilon)S(N),\qquad\varepsilon>0.$$
+$$S(4N)\leq (4-\varepsilon)S(N),\qquad \varepsilon>0.$$
 
-**Human role.** Tyler supplied a weaker alternative to demanding contraction at every individual doubling step. He directed research toward any fixed growth loss that would imply a power-saving exponent.
+A uniform eventual inequality of this form would also imply a fixed power saving.
 
-**Outcome.** The fourfold inequality would be sufficient, but no uniform contraction was established in the earlier research. Parity decomposition and disjoint difference-set arguments did not yield the required saving. This direction remained unproved rather than being established false.
+**Outcome:** Parity decomposition and disjoint difference-set arguments did not establish the required contraction. The conjecture remained unproved by these approaches.
 
-### Direction 4 — Gap-product collision forcing (November 26–28)
+### 4. Gap-product collisions
 
-**Conjectural target.** A sufficiently large set of roots, for example one with $|A|\geq N^{0.99}$ for large $N$, must contain a nontrivial collision among differences of squares.
-
-**Research direction.** For a positive gap $h$, write
+I shifted the investigation toward forcing repeated differences of squares. For a positive integer gap $h$, define
 
 $$D_h(A)=\{h(2a+h):a,a+h\in A\}.$$
 
-The identity $(a+h)^2-a^2=h(2a+h)$ transforms square-difference uniqueness into a disjointness problem for these product sets.
+The identity $(a+h)^2-a^2=h(2a+h)$ expresses square-difference uniqueness as a disjointness problem for the product sets $D_h(A)$. I pursued the question of whether a sufficiently large set of roots, such as one of size at least $N^{0.99}$ for large $N$, must contain a collision.
 
-**Human role.** Tyler proposed and pursued the gap-product direction and the large-set collision target, requesting short-gap bounds, collision mechanisms and explicit tests of the remaining inequalities.
+**Outcome:** The AI-assisted investigation produced collision parametrizations and short-gap packing estimates, but the required global collision inequality remained open in this approach.
 
-**Outcome.** AI-assisted work developed collision parametrizations and short-gap packing estimates. The needed global collision-forcing inequality was not established for arbitrary sets of roots. The exact identity and useful intermediate bounds were retained; the incomplete route was not treated as a proof.
+### 5. Modular restrictions and parity
 
-### Direction 5 — Modular sieves and parity-based decomposition (November 26–28)
+I investigated whether residue classes, modular difference counts and parity restrictions could force a fixed loss in the size of a square-Sidon set.
 
-**Research question.** Can residue classes, modular difference counts and parity restrictions force a fixed loss in the size of square-Sidon sets?
+**Outcome:** The research reports identified limitations of coarse modular pair-count arguments. Those constraints alone could accommodate almost-full asymptotic growth. I redirected the investigation toward finer collision structure.
 
-**Human role.** Tyler directed further investigation of modular and structural constraints and subsequently requested that the work move beyond improvements to finite modular thresholds.
+### 6. Rational rotations and packing
 
-**Outcome.** The November 28 report recorded a limitation of coarse modular pair-count arguments: they could accommodate sets of almost-full asymptotic size. Parity-based decomposition likewise did not establish a fixed contraction. This motivated a transition from pooled constraints to finer individual collision structure. The reported method barriers belong to the AI-assisted research, not to an independently established human proof.
+I directed investigations into rotated root pairs, short windows and rational transformations as possible mechanisms for forcing equal sums of squares.
 
-### Direction 6 — Rational rotations, windows and packing (by November 28)
+**Outcome:** A proposed two-window density claim encountered a counterexample. More general packing and rotation-discrepancy estimates remained unresolved, but rotation structure was retained as a possible ingredient in a later proof.
 
-**Research question.** Can a density or packing theorem for rotated root pairs force equal sums of squares, particularly through short windows and rational transformations?
+### 7. Supersaturation and additive energy
 
-**Human role.** Tyler directed the investigation of rotation and window-based methods and requested explicit counterexamples and the strongest valid packing ranges. Earlier proposed rotation arguments were carried forward as research material.
-
-**Outcome.** An attempted two-window density claim encountered a counterexample in the AI-assisted investigation. More general rotation-discrepancy and packing estimates remained unresolved. The specific unsuccessful claim was abandoned, but rotation structure was retained as a potentially useful ingredient for later research.
-
-### Direction 7 — Supersaturation and additive-energy estimates (November 28)
-
-**Conjectural target.** One sufficient collision-counting estimate recorded in the research report was
+I pursued a more direct collision-counting approach, asking which inequalities would suffice for a power saving and which mathematical steps remained missing. One sufficient estimate developed during the AI-assisted investigation was
 
 $$\operatorname{Coll}(A)\geq c\frac{|A|^4}{N^2}-2|A|^2N^{-\kappa},$$
 
-for some $c,\kappa>0$, where $\operatorname{Coll}(A)$ counts nontrivial square-sum collisions, including those involving three distinct roots.
+for some $c,\kappa>0$, where $\operatorname{Coll}(A)$ counts nontrivial square-sum collisions, including configurations with three distinct roots. For a square-Sidon set, the collision count is zero, so this estimate would imply an exponent saving of $\kappa/2$.
 
-**Human role.** Tyler directed the project toward explicit collision-counting inequalities, requested identification of the first missing inequality, and supplied further targets and restrictions for the continuing research. The exact displayed supersaturation formulation was developed in the AI-assisted investigation; its independent individual origin is not established.
+**Outcome:** Partial estimates were reported for structured sets, but the error terms could not be controlled for arbitrary subsets. The displayed estimate was a sufficient target, not an established result or a conjecture attributed solely to me.
 
-**Why this was promising.** For a square-Sidon set, $\operatorname{Coll}(A)=0$, so the estimate would give a fixed exponent saving of $\kappa/2$.
+### 8. Mixed energy, incidence and completion
 
-**Outcome.** AI-assisted research obtained partial counting estimates for structured sets, but the error terms were not controlled for arbitrary subsets. The global supersaturation conjecture remained unproved at the November 28 checkpoint.
+I pursued the remaining collision and completion inequalities, including shared completion fibers, translated averages and correlations between root pairs. I requested counterexamples to proposed shortcuts and identification of the precise missing steps.
 
-### Direction 8 — Mixed energy, incidence and missing endpoints (late November–December 3)
+**Outcome:** Signed-correlation and rotation-discrepancy estimates remained unresolved. A Jensen/identity-budget approach failed, and the inequality referred to as `LI5_gap_box` in the research reports was not proved.
 
-**Research question.** Can partial configurations be completed into genuine four-root collisions by controlling shared completion fibers, translated averages, and correlations between root pairs?
+### 9. Padding constructions and conditional formalization
 
-**Human role.** Tyler continued to direct the work toward the unresolved collision and completion inequalities, asking that partial results be tested against counterexamples and that remaining obligations be identified explicitly.
+I investigated whether padding constructions could reduce the problem to a more tractable bound while controlling mixed collisions. I distinguished conditional Lean reductions from unconditional proofs of the target.
 
-**Outcome.** The archived research reported unresolved signed-correlation and rotation-discrepancy estimates. Certain proposed shortcuts, including a Jensen/identity-budget argument, failed. By December 3, the missing `LI5_gap_box` inequality remained unproved. These were limitations of particular proof routes, not disproofs of the original fixed-power-saving objective.
+**Outcome:** The AI-assisted work reported a conditional bound of the form
 
-### Direction 9 — Padding and conditional Lean reduction (December 3)
+$$F(H)=O_\epsilon(H^{599/600+\epsilon}).$$
 
-**Research question.** Can a padding construction or a suitable reduction convert the core collision problem into a tractable power-saving bound while controlling mixed collisions?
+The necessary construction, mixed-collision estimates and asymptotic obligations were not all established. This did not resolve the original question.
 
-**Human role.** Tyler pursued the padding direction, requested further testing, and insisted on separating a conditional Lean reduction from an unconditional solution. Earlier proposed arguments and reductions were supplied to the final research effort.
+### 10. Direct power saving through Gaussian-integer rotations
 
-**Outcome.** AI-assisted work reported a conditional bound of the form $F(H)=O_\epsilon(H^{599/600+\epsilon})$. The construction, background cardinality, mixed-collision estimates and asymptotic obligations were not fully established at that checkpoint. Passing sample checks or formalizing a reduction with assumptions did not close the main theorem. The incomplete result was not represented as an unconditional solution.
+The investigation eventually moved toward a direct power-saving argument. I carried forward earlier research directions and reductions, maintained the unconditional target, and required a complete Lean proof with reproducible verification. Codex and other AI research agents developed the mathematical arguments needed to complete this approach and generated the Lean implementation.
 
-### Direction 10 — Final Gaussian-integer approach and unconditional formalization (by December 12)
-
-**Target.** Establish any fixed positive saving, ultimately expressed in the submitted proof as
+**Outcome:** The resulting formalization establishes the bound
 
 $$F(N)<N^{1-10^{-120}}$$
 
-for all sufficiently large $N$.
+for all sufficiently large $N$. The proof uses Gaussian-integer rotations, a prime-direction first moment, Fourier and recovery arguments, and a common positive model. See the [manuscript](Manuscript.md) and [Solution.lean](Solution.lean) for the exact result.
 
-**Human role.** Tyler established the research objective, carried earlier investigations and proposed reductions into the final effort, directed the proof obligations, and required a complete formal proof with reproducible verification rather than unresolved placeholders. He prepared the repository for public scrutiny.
+The theorem addresses the almost-full-growth question, not the separate minimization question in Erdős Problem #773.
 
-**AI role.** Codex and AI research agents developed the missing mathematical arguments, completed the unconditional proof and its Lean formalization, ran the recorded checks, conducted internal reviews and consolidated the manuscript. The final proof uses Gaussian-integer rotations, a prime-direction first moment, Fourier and recovery arguments, and a common positive model. The detailed mathematical proof development was predominantly AI-led.
+## Contributions and research record
 
-**Outcome.** The current repository reports successful local Lean, Comparator, con-ron and NanoDa checks for the four compared Solution theorems, using only the three standard Lean axioms. This is a reported local verification result, not a claim of completed official registry verification or independent human peer review. The result addresses the almost-full-growth question, not the separate minimization question in Erdős #773.
+My contributions included selecting the problem, constructing examples, writing computational programs, formulating and refining conjectures, researching possible techniques, reviewing intermediate findings, selecting research directions and setting the standards for an unconditional formal proof. I used the outcomes of earlier investigations to decide which approaches to continue and which to abandon.
 
-## 3. What the earlier failures established
+OpenAI Codex and other AI research agents developed most of the detailed mathematical proofs, calculations and supporting lemmas, including the arguments establishing the final theorem. They also contributed intermediate conjectures, generated the Lean proof code, performed automated checks and internal reviews, and prepared the manuscript and supporting documentation. I reviewed the final mathematical arguments and understand how they establish the fixed power saving and connect to the earlier research directions. This understanding is distinct from independently reconstructing or verifying every step of the proof.
 
-The value of this research history is not that every conjecture was correct or that every attempted method was original. It records the progression from a concrete growth conjecture to weaker sufficient targets, increasingly precise collision-counting problems and ultimately the formalized result.
+This account draws on earlier computational notes, research conversations, the doubling research note (`square-sidon-doubling.pdf`), the square-Sidon research reports (including `Erdos_773_Round10_Complete_Report.txt`), and conditional Lean progress reports. Some of these background materials are not included in the repository. Original notes and dated records should be retained as supporting evidence. This retrospective does not establish priority or individual attribution for every intermediate idea.
 
-The earlier efforts encountered different kinds of obstacles:
+## Verification and scope
 
-- Finite computational evidence did not imply an asymptotic theorem.
-- Certain coarse modular and structural methods encountered documented method barriers.
-- Some proposed intermediate claims encountered counterexamples.
-- Other directions depended on mathematical inequalities that had not been proved.
-- Conditional Lean reductions did not constitute an unconditional proof of the target.
+The repository records local Lean, Comparator, con-ron and NanoDa checks. The submitted [commit `37b898e`](https://github.com/GitDrippin/Erdos773/commit/37b898e0a3dbe7a980238dcd5eaa862a5f6989eb) also passed [Palomar mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49031862946) for the four selected declarations. Verification applies to that commit; subsequent revisions are distinct.
 
-An inability to complete a Lean formalization is not by itself a mathematical disproof. Unproved conjectures and disproved intermediate claims are distinguished throughout this log.
+Unproved approaches in this history are not necessarily false, and conditional results are not presented as unconditional theorems. Independent human peer review and confirmation of novelty remain outstanding.
 
-## 4. Attribution and evidence
-
-The principal human contributions recorded here are problem selection, conjecture formulation and refinement, computational investigation, research direction, selection of sufficient targets, decisions to redirect unsuccessful investigations, and definition of verification standards. The substantive development of the final proof, the Lean implementation, automated testing and internal reviews were predominantly AI-led.
-
-Tyler reports a preliminary review of the completed proof without identifying an issue; he does not claim to have personally reconstructed or independently checked all of its arguments.
-
-This chronology is based on available project records, including:
-
-- November 23–28 research conversations and earlier finite-computation notes.
-- *How often can doubling force a saving for Sidon subsets of squares?* (research note, November 26, 2026; archived as `square-sidon-doubling.pdf`).
-- *Erdős Problem 773: research report on square-Sidon sets* (November 28, 2026).
-- `Erdos_773_Round10_Complete_Report.txt` (November 28, 2026), including earlier checkpoints and the final supplement.
-- December 3 research conversations and conditional Lean progress reports.
-- December 12 repository documentation, including [README.md](README.md), [Manuscript.md](Manuscript.md), [VERIFICATION.md](VERIFICATION.md) and [formalization.yaml](formalization.yaml).
-
-The historical research reports and conversations are background records; the current repository may not contain all of them. The chronology does not establish independent priority, novelty of each conjecture, or exact individual authorship of every intermediate idea. Where available, dated notes and original research messages should be retained as supporting evidence.
-
-For the exact current mathematical claims and reproducible verification procedure, see [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean) and [VERIFICATION.md](VERIFICATION.md). Independent human peer review remains outstanding.
+For the current mathematical statements, source attribution and reproduction instructions, see [Challenge.lean](Challenge.lean), [formalization.yaml](formalization.yaml) and [VERIFICATION.md](VERIFICATION.md).
