@@ -2,6 +2,8 @@
 
 **Tyler Holland · Independent mathematical research with AI assistance**
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-15-000029.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000029)
+
 [Manuscript](Manuscript.md) · [Formal statement](Challenge.lean) · [Lean proof](Solution.lean) · [Verification](VERIFICATION.md) · [Research history](ResearchHistory.md) · [Literature](Literature.md)
 
 This repository contains a Lean 4 proof of a negative answer to the almost-full-growth question in [Erdős Problem #773](https://www.erdosproblems.com/773), together with the mathematical manuscript and a record of the investigation. I initiated and directed the project, using finite examples and computational experiments to formulate conjectures and select research directions. AI tools developed the detailed proof and its formalization, as described below.
@@ -74,7 +76,13 @@ The definitions use the finite maximum of cardinalities over admissible subsets.
 
 The four intentional `sorry` declarations in `Challenge.lean` specify the targets for comparison; they are not imported by the Solution proofs. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The [verification guide](VERIFICATION.md) documents the local Lean, Comparator, con-ron and NanoDa checks, the pinned dependencies and instructions for independent replay.
 
-The previously submitted [commit `37b898e`](https://github.com/GitDrippin/Erdos773/commit/37b898e0a3dbe7a980238dcd5eaa862a5f6989eb) passed [Palomar mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49031862946) for all four selected declarations. That verification is specific to the submitted commit; later revisions must be checked separately. Formal verification is not a substitute for independent human review of the mathematics and its relationship to the literature.
+The result was registered in the [Palomar Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000029&version=1) on December 15, 2026, as `PALOMAR-2026-12-15-000029 v1`.
+
+All four selected declarations passed mechanical verification through Comparator, Lean's kernel and the independent kernels con-ron and NanoDa. The automated editorial review identified no problems.
+
+The registration is tied to the immutable [commit `37b898e`](https://github.com/GitDrippin/Erdos773/commit/37b898e0a3dbe7a980238dcd5eaa862a5f6989eb). Subsequent changes to this repository have been limited to documentation and checksums.
+
+Independent human peer review and confirmation of novelty remain outstanding.
 
 ### Reproduce the build
 
