@@ -40,7 +40,7 @@ The project eventually moved toward a direct power-saving argument using Gaussia
 
 ### AI assistance
 
-OpenAI Codex and other AI research agents developed most of the detailed mathematical proofs, calculations and supporting lemmas, including the arguments completing the unconditional theorem. They also proposed intermediate conjectures, assisted with computational and literature investigations, and produced the Lean 4 implementation. I did not write the Lean proof code myself.
+I worked with Codex throughout the investigation, proposing ideas, reviewing arguments and suggesting improvements. Codex developed most of the detailed proofs and handled the Lean formalization. Codex and other AI research agents worked out most of the calculations and supporting lemmas, including the final steps of the unconditional proof. They also proposed intermediate conjectures and helped with computational experiments and literature searches. I did not write the Lean proof code myself.
 
 The agents carried out computational checks, formal verification and internal mathematical reviews, and prepared the manuscript and supporting documentation for the repository. The record does not establish the individual origin of every intermediate mathematical idea. My study of the final arguments is not an independent, line-by-line verification of the proof.
 
