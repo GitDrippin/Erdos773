@@ -40,7 +40,7 @@ The project eventually moved toward a direct power-saving argument using Gaussia
 
 ### AI assistance
 
-I worked with OpenAI Codex to develop and refine the mathematical arguments. I proposed the gap-product approach, caught errors in earlier attempts and suggested ways to fix them. Codex and other AI agents developed the final unconditional proof and wrote the Lean 4 code, with Codex handling most of the formalization.
+I worked closely with OpenAI Codex throughout the investigation, collaboratively developing and refining mathematical arguments. I filled roughly 30 pages with handwritten proof attempts and calculations, explored alternative approaches, and examined intermediate arguments. I proposed the gap-product approach, identified errors in earlier attempts and suggested corrections. I worked through the final unconditional proof alongside Codex as it and other AI agents developed the argument. Codex handled most of the Lean 4 formalization.
 
 The agents carried out computational checks, formal verification and internal mathematical reviews, and prepared the manuscript and supporting documentation for the repository. The record does not establish the individual origin of every intermediate mathematical idea. My study of the final arguments is not an independent, line-by-line verification of the proof.
 
